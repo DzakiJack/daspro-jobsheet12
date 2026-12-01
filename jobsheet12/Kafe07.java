@@ -12,5 +12,9 @@ public class Kafe07 {
         System.out.println("==========================");
         System.out.print("Silahkan pilih menu yang Anda inginkan.");
     }
+
+    public static void main(String[] args) {
+        Menu();
+    }
     
 }
