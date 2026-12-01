@@ -26,8 +26,8 @@ public class Kafe07 {
 
     public static int hitungTotalHarga07(int pilihanMenu, int banyakItem) {
         int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
-
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+
         return hargaTotal;
     }
 
@@ -42,12 +42,26 @@ public class Kafe07 {
 
         Menu(nama, member, jam);
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin Anda pesan: ");
-        int banyakItem = sc.nextInt();
+        int totalHarga = 0;
+        while (true) {
 
-        int totalHarga = hitungTotalHarga07(pilihanMenu, banyakItem);
+            System.out.print("Masukkan nomor menu (0 untuk selesai): ");
+            int pilihanMenu = sc.nextInt();
+
+            if (pilihanMenu == 0) {
+                break;
+            }
+
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+                continue;
+            }
+
+            System.out.print("Masukkan jumlah pesanan: ");
+            int banyakItem = sc.nextInt();
+
+            totalHarga += hitungTotalHarga07(pilihanMenu, banyakItem);
+        }
 
         System.out.println("Total harga untuk pesanan Anda: Rp" + totalHarga);
     }
