@@ -3,10 +3,14 @@ package jobsheet12;
 import java.util.Scanner;
 
 public class Kafe07 {
-    public static void Menu(String namaPelanggan, boolean isMember) {
+    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
         if (isMember) {
             System.out.println("Anda adalah member, dpatkan diskon 10% untuk setiap pembelian!");
+        }
+
+        if ( 14 <= jamKunjung && 16 >= jamKunjung) {
+            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
         }
         
         System.out.println("===== MENU RESTO KAFE =====");
@@ -29,7 +33,14 @@ public class Kafe07 {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Menu("Andi", true);
+        System.out.print("Nama : ");
+        String nama = sc.next();
+        System.out.print("Apakah kamu member(true/false)? ");
+        boolean member = sc.nextBoolean();
+        System.out.print("Berkunjung jam : ");
+        int jam = sc.nextInt();
+
+        Menu(nama, member, jam);
 
         System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
         int pilihanMenu = sc.nextInt();
