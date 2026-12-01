@@ -12,9 +12,21 @@ public class HitungBalok07Fungsi {
         return Volume;
     }
 
+    public static int hitungLuasPermukaanBalok(
+        int p, int l, int t) {
+
+        int luasPermukaan = 2 * (
+            hitungLuas(p, l) +
+            hitungLuas(p, t) +
+            hitungLuas(l, t)
+        );
+
+        return luasPermukaan;
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        int p, l, t, L, vol;
+        int p, l, t, L, vol, lP;
 
         System.out.print("Masukkan panjang");
         p = input.nextInt();
@@ -27,6 +39,9 @@ public class HitungBalok07Fungsi {
         System.out.println("Luas persegi panjang adalah " + L);
         vol = hitungVolume(p, l, t);
         System.out.println("Volume balok adalah " + vol);
+        lP = hitungLuasPermukaanBalok(p, l, t);
+        System.out.println("Luas permukaan balok adalah " + lP);
+        
         input.close();
     }
 }
